@@ -26,14 +26,14 @@ df[["vader_score","vader_label"]] = df["title"].apply(
 )
 print("\n=== Résultats VADER ===")
 print(df["vader_label"].value_counts())
-print("VADER terminé ✅")
+print("VADER terminé ")
 
 # FinBERT
 print("\nChargement FinBERT...")
 finbert = pipeline("text-classification",
                    model="ProsusAI/finbert",
                    device=-1)
-print("FinBERT chargé ✅")
+print("FinBERT chargé ")
 
 def get_finbert_sentiment(text):
     if pd.isna(text) or len(str(text)) < 5:
@@ -59,4 +59,4 @@ df[["finbert_score","finbert_label"]] = df["title"].apply(
 df.to_csv("data/social_sentiment.csv", index=False)
 print("\n=== Résultats FinBERT ===")
 print(df["finbert_label"].value_counts())
-print("\nFichier sauvegardé ✅")
+print("\nFichier sauvegardé ")

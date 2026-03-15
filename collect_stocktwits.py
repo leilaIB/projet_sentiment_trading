@@ -31,11 +31,11 @@ for ticker in stocks:
             "source": article["source"],
             "type": "financial_news"
         })
-    print(f"{ticker} : {len(news)} articles ✅")
+    print(f"{ticker} : {len(news)} articles ")
     time.sleep(1)
 
 os.makedirs("data", exist_ok=True)
 df = pd.DataFrame(all_news)
 df.to_csv("data/finnhub_news.csv", index=False)
-print(f"\nTotal : {len(df)} articles sauvegardés ✅")
+print(f"\nTotal : {len(df)} articles sauvegardés ")
 print(df.head())

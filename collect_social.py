@@ -63,7 +63,7 @@ for subreddit in subreddits:
                 print(f"Erreur : {e}")
                 break
 
-        print(f"  → {total} posts ✅")
+        print(f"  → {total} posts ")
         time.sleep(0.5)
 
 # Temps réel
@@ -97,5 +97,8 @@ for subreddit in subreddits:
 os.makedirs("data", exist_ok=True)
 df = pd.DataFrame(all_posts).drop_duplicates(subset=["title"])
 df.to_csv("data/social_media.csv", index=False)
-print(f"\nTotal : {len(df)} posts ✅")
+print(f"\nTotal : {len(df)} posts ")
 print(df["stock"].value_counts())
+
+
+

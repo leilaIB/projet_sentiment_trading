@@ -11,6 +11,6 @@ for ticker in stocks:
                      end="2026-02-22")
     df["ticker"] = ticker
     df.to_csv(f"data/prices_{ticker}.csv")
-    print(f"{ticker} : {len(df)} jours ✅")
+    print(f"{ticker} : {len(df)} jours ")
 
-print("\nPrix boursiers sauvegardés ✅")
+print("\nPrix boursiers sauvegardés ")

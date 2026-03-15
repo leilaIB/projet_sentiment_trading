@@ -25,4 +25,7 @@ df[["vader_score","vader_label"]] = df["title"].apply(
 df.to_csv("data/news_vader.csv", index=False)
 print("\n=== Résultats VADER ===")
 print(df["vader_label"].value_counts())
-print("Fichier sauvegardé ✅")
+print("Fichier sauvegardé ")
+
+
+

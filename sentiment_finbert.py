@@ -9,7 +9,7 @@ finbert = pipeline(
     tokenizer="ProsusAI/finbert",
     device=-1
 )
-print("FinBERT chargé ✅")
+print("FinBERT chargé ")
 
 df = pd.read_csv("data/news_vader.csv")
 print(f"Données chargées : {len(df)} articles")
@@ -38,4 +38,7 @@ df[["finbert_score","finbert_label"]] = df["title"].apply(
 df.to_csv("data/news_finbert.csv", index=False)
 print("\n=== Résultats FinBERT ===")
 print(df["finbert_label"].value_counts())
-print("Fichier sauvegardé ✅")
+print("Fichier sauvegardé ")
+
+
+

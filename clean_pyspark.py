@@ -12,14 +12,14 @@ spark = SparkSession.builder \
     .getOrCreate()
 
 spark.sparkContext.setLogLevel("ERROR")
-print("✅ Spark initialisé")
+print(" Spark initialisé")
 
 os.makedirs("data/cleaned", exist_ok=True)
 
-# ═══════════════════════════════════════════
+
 # 1 — Nettoyage Financial News
-# ═══════════════════════════════════════════
-print("\n📰 Nettoyage Financial News...")
+
+print("\n Nettoyage Financial News...")
 df_news = spark.read.csv("data/news_finbert.csv",
                           header=True, inferSchema=True)
 
@@ -51,11 +51,11 @@ df_news_clean.groupBy("stock").count().show()
 
 df_news_clean.toPandas().to_csv(
     "data/cleaned/news_cleaned.csv", index=False)
-print("✅ Financial News nettoyé sauvegardé")
+print(" Financial News nettoyé sauvegardé")
 
-# ═══════════════════════════════════════════
+
 # 2 — Nettoyage Social Media Reddit
-# ═══════════════════════════════════════════
+
 print("\n📱 Nettoyage Social Media Reddit...")
 df_social = spark.read.csv("data/social_sentiment.csv",
                             header=True, inferSchema=True)
@@ -87,17 +87,17 @@ df_social_clean.groupBy("stock").count().show()
 
 df_social_clean.toPandas().to_csv(
     "data/cleaned/social_cleaned.csv", index=False)
-print("✅ Social Media nettoyé sauvegardé")
+print(" Social Media nettoyé sauvegardé")
 
-# ═══════════════════════════════════════════
+
 # 3 — Résumé final
-# ═══════════════════════════════════════════
+
 print("\n" + "="*50)
 print("RÉSUMÉ NETTOYAGE PYSPARK")
 print("="*50)
-print(f"Financial News : {df_news_clean.count()} articles ✅")
-print(f"Social Media   : {df_social_clean.count()} posts ✅")
-print(f"Total          : {df_news_clean.count() + df_social_clean.count()} données ✅")
+print(f"Financial News : {df_news_clean.count()} articles ")
+print(f"Social Media   : {df_social_clean.count()} posts ")
+print(f"Total          : {df_news_clean.count() + df_social_clean.count()} données ")
 
 spark.stop()
-print("\n✅ Spark arrêté — Nettoyage terminé !")
+print("\n Spark arrêté — Nettoyage terminé !")

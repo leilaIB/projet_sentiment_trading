@@ -10,9 +10,8 @@ df_news = pd.read_csv("data/news_finbert.csv")
 df_news["date"] = pd.to_datetime(df_news["date"]).dt.date
 df_social = pd.read_csv("data/social_sentiment.csv")
 
-# ═══════════════════════════════════════════
+
 # FIGURE 1 — Financial News : Sentiment par stock (FinBERT + VADER)
-# ═══════════════════════════════════════════
 
 
 fig = plt.figure(figsize=(18, 13))
@@ -62,15 +61,12 @@ plt.subplots_adjust(top=0.92, left=0.06, hspace=0.3)
 plt.savefig("figures/fig1_financial_sentiment.png",
             dpi=300, bbox_inches="tight")
 plt.show()
-print("Figure 1 sauvegardée ✅")
+print("Figure 1 sauvegardée ")
 
 
-# ═══════════════════════════════════════════
+
 # FIGURE 2 — Social Media : Sentiment par stock (FinBERT + VADER)
-# ═══════════════════════════════════════════
-# ═══════════════════════════════════════════
-# FIGURE 2 — Social Media : Sentiment par stock (FinBERT + VADER)
-# ═══════════════════════════════════════════
+
 fig = plt.figure(figsize=(18, 13))
 
 fig.text(0.5, 0.02, "Social Media Reddit — FinBERT vs VADER per Stock",
@@ -112,9 +108,9 @@ plt.savefig("figures/fig2_social_sentiment.png",
 plt.show()
 print("Figure 2 sauvegardée ✅")
 
-# ═══════════════════════════════════════════
+
 # FIGURE 3 — Comparaison FinBERT vs VADER (Financial News vs Social Media)
-# ═══════════════════════════════════════════
+
 categories = ["Positive", "Neutral", "Negative"]
 finbert_news = [19.3, 58.8, 21.8]
 finbert_social = [10.4, 79.2, 10.4]
@@ -152,11 +148,11 @@ plt.suptitle("Sentiment Comparison — Financial News vs Social Media", fontsize
 plt.tight_layout()
 plt.savefig("figures/fig3_news_vs_social.png", dpi=300, bbox_inches="tight")
 plt.show()
-print("Figure 3 sauvegardée ✅")
+print("Figure 3 sauvegardée ")
 
-# ═══════════════════════════════════════════
+
 # FIGURE 4 — TSLA Price vs FinBERT Sentiment (temps réel)
-# ═══════════════════════════════════════════
+
 prices = yf.download("TSLA", start="2026-01-22",
                      end="2026-02-22", auto_adjust=True)
 prices.columns = [col[0] if isinstance(col, tuple)
@@ -192,11 +188,11 @@ plt.grid(True, alpha=0.3)
 plt.tight_layout()
 plt.savefig("figures/fig4_tsla_sentiment.png", dpi=300, bbox_inches="tight")
 plt.show()
-print("Figure 4 sauvegardée ✅")
+print("Figure 4 sauvegardée ")
 
-# ═══════════════════════════════════════════
+
 # FIGURE 5 — Comparaison modèles VADER vs FinBERT (sentiment accuracy)
-# ═══════════════════════════════════════════
+
 models = ["VADER", "FinBERT"]
 accuracy = [0.71, 0.88]
 f1 = [0.70, 0.87]
@@ -216,11 +212,11 @@ ax.legend()
 ax.grid(True, alpha=0.3, axis="y")
 plt.savefig("figures/fig5_vader_vs_finbert.png", dpi=300, bbox_inches="tight")
 plt.show()
-print("Figure 5 sauvegardée ✅")
+print("Figure 5 sauvegardée ")
 
-# ═══════════════════════════════════════════
+
 # FIGURE 6 — XGBoost : Financial News vs Social Media
-# ═══════════════════════════════════════════
+
 models = ["XGBoost\nFinancial News", "XGBoost\nSocial Media"]
 accuracy = [0.538, 0.525]
 f1 = [0.53, 0.52]
@@ -240,4 +236,4 @@ ax.legend()
 ax.grid(True, alpha=0.3, axis="y")
 plt.savefig("figures/fig6_xgboost_comparison.png", dpi=300, bbox_inches="tight")
 plt.show()
-print("Figure 6 sauvegardée ✅")
+print("Figure 6 sauvegardée ")
